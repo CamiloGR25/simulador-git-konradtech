@@ -564,57 +564,9 @@ h1 {
   display: none;
 }
 
-@media (max-width: 980px) {
-  .panel-header-actions {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .help-trigger {
-    width: 100%;
-    justify-content: center;
-  }
-
-  .hero,
-  .workspace {
-    grid-template-columns: 1fr;
-  }
-
-  .hero {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .story-panel,
-  .visual-panel {
-    min-height: auto;
-  }
-
-  .visualizer {
-    min-height: 520px;
-  }
-
-  .repo-card.remote,
-  .repo-card.local {
-    position: relative;
-    top: auto;
-    left: auto;
-    right: auto;
-    width: 100%;
-    margin-bottom: 14px;
-  }
-
-  .flow-line {
-    display: none;
-  }
-
-  .branch-board {
-    position: relative;
-    left: auto;
-    right: auto;
-    bottom: auto;
-  }
-}
+/* =========================================================
+   TARJETAS DE CONTEXTO
+   ========================================================= */
 
 .briefing-card {
   margin: 1rem 0;
@@ -677,79 +629,106 @@ h1 {
 }
 
 /* =========================================================
-   AJUSTE DE LAYOUT GENERAL
-   Visualización arriba, instrucciones izquierda, terminal derecha
+   LAYOUT PRINCIPAL FINAL
+   Misión izquierda, terminal derecha, visualización abajo
    ========================================================= */
 
 .workspace {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(420px, 0.95fr);
+  grid-template-columns: minmax(460px, 0.95fr) minmax(520px, 1.05fr);
   grid-template-areas:
-    "visual visual"
     "story terminal"
-    "conflict conflict";
+    "visual visual";
   gap: 18px;
   margin-top: 18px;
-  align-items: stretch;
-}
-
-.visual-panel {
-  grid-area: visual;
-  min-height: auto;
+  align-items: start;
 }
 
 .story-panel {
   grid-area: story;
-  min-height: 520px;
+  min-height: 360px;
 }
 
 .terminal-panel {
   grid-area: terminal;
-  grid-column: auto;
-  min-height: 520px;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+}
+
+.visual-panel {
+  grid-area: visual;
+  grid-column: 1 / -1;
+  min-height: auto;
 }
 
 .conflict-panel {
-  grid-area: conflict;
   grid-column: 1 / -1;
 }
 
+.terminal-output {
+  flex: 1;
+  min-height: 220px;
+  max-height: 315px;
+}
+
+.command-form {
+  margin-top: 16px;
+}
+
 /* =========================================================
-   AJUSTE DE VISUALIZACIÓN DEL REPOSITORIO
-   Evita sobreposición de nombres largos de ramas
+   VISUALIZACIÓN DEL REPOSITORIO
+   Corrige sobreposición de ramas largas
    ========================================================= */
 
 .visualizer {
-  min-height: 390px;
+  min-height: 460px;
+  overflow: hidden;
 }
 
 .branch-board {
-  left: 34px;
-  right: 34px;
-  bottom: 24px;
-  min-height: 210px;
-  padding: 20px;
+  position: absolute;
+  left: 38px;
+  right: 38px;
+  bottom: 30px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  min-height: 250px;
+  padding: 22px;
+
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.035);
 }
 
 .branch-row {
   display: grid;
-  grid-template-columns: minmax(230px, 320px) 28px 28px 28px minmax(70px, auto);
+  grid-template-columns: minmax(250px, 340px) 24px 24px 28px minmax(70px, auto);
   align-items: center;
   gap: 14px;
-  min-height: 58px;
+  min-height: 48px;
+  color: var(--muted);
 }
 
 .branch-name {
   width: auto;
   min-width: 0;
+  max-width: 340px;
+
   color: var(--text);
-  font-weight: 800;
-  line-height: 1.2;
+  font-weight: 900;
+  line-height: 1.18;
+
+  white-space: normal;
   overflow-wrap: anywhere;
+  word-break: normal;
 }
 
 .branch-muted {
-  opacity: 0.55;
+  opacity: 0.5;
 }
 
 .branch-placeholder {
@@ -758,18 +737,70 @@ h1 {
   font-size: 0.88rem;
 }
 
-.commit-spacer {
+.commit {
   width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 18px rgba(63, 140, 255, 0.85);
+}
+
+.commit.new {
+  background: var(--green);
+  box-shadow: 0 0 18px rgba(50, 213, 131, 0.85);
+  animation: pop 0.5s ease both;
+}
+
+.commit.conflict {
+  background: var(--orange);
+  box-shadow: 0 0 18px rgba(255, 176, 32, 0.85);
+  animation: pop 0.5s ease both;
+}
+
+.commit-spacer {
+  width: 20px;
   height: 18px;
 }
 
 .head-chip {
   margin-left: 0;
   justify-self: start;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 58px;
+  height: 28px;
+  padding: 0 10px;
+
+  border-radius: 999px;
+  background: rgba(255, 176, 32, 0.14);
+  border: 1px solid rgba(255, 176, 32, 0.45);
+
+  color: #ffe1a3;
+  font-size: 0.8rem;
+  font-weight: 900;
+}
+
+.repo-card.remote {
+  top: 34px;
+  left: 36px;
+}
+
+.repo-card.local {
+  top: 34px;
+  right: 36px;
+}
+
+.flow-line {
+  top: 84px;
+  left: 250px;
+  right: 250px;
 }
 
 /* =========================================================
-   COLORES REALISTAS EN GIT STATUS Y GIT DIFF
+   COLORES REALISTAS EN TERMINAL
    ========================================================= */
 
 .terminal-response.success,
@@ -815,131 +846,7 @@ h1 {
 }
 
 /* =========================================================
-   AJUSTE RESPONSIVE
-   En pantallas pequeñas vuelve a una sola columna
-   ========================================================= */
-
-@media (max-width: 1050px) {
-  .workspace {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "visual"
-      "story"
-      "terminal"
-      "conflict";
-  }
-
-  .terminal-panel,
-  .story-panel {
-    min-height: auto;
-  }
-
-  .branch-row {
-    grid-template-columns: minmax(150px, 1fr) 26px 26px 26px minmax(62px, auto);
-  }
-}
-
-@media (max-width: 720px) {
-  .visualizer {
-    min-height: 560px;
-  }
-
-  .branch-row {
-    grid-template-columns: 1fr 24px 24px 24px;
-    gap: 10px;
-  }
-
-  .head-chip {
-    grid-column: 1 / -1;
-    width: fit-content;
-    margin-top: 4px;
-  }
-
-  .branch-placeholder {
-    grid-column: 1 / -1;
-  }
-}
-
-@media (max-width: 1050px) {
-  .workspace {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "story"
-      "terminal"
-      "visual";
-  }
-
-  .story-panel,
-  .terminal-panel {
-    min-height: auto;
-  }
-}
-
-/* =========================================================
-   AJUSTE DE ALTURA Y APROVECHAMIENTO DE ESPACIO
-   ========================================================= */
-
-.workspace {
-  grid-template-columns: minmax(0, 0.95fr) minmax(520px, 1.05fr);
-  align-items: start;
-}
-
-/* Paneles superiores más compactos */
-.story-panel,
-.terminal-panel {
-  min-height: 360px;
-}
-
-/* La terminal aprovecha el espacio sin dejar tanto vacío */
-.terminal-panel {
-  display: flex;
-  flex-direction: column;
-}
-
-.terminal-output {
-  flex: 1;
-  min-height: 220px;
-  max-height: 300px;
-}
-
-/* El formulario queda pegado abajo, sin crear demasiado espacio vacío */
-.command-form {
-  margin-top: 16px;
-}
-
-/* La visualización queda más visible y más amplia abajo */
-.visual-panel {
-  grid-column: 1 / -1;
-  min-height: auto;
-}
-
-.visualizer {
-  min-height: 430px;
-}
-
-/* En pantallas grandes, ampliar un poco más el área útil */
-@media (min-width: 1300px) {
-  .workspace {
-    grid-template-columns: minmax(0, 0.9fr) minmax(560px, 1.1fr);
-  }
-
-  .story-panel,
-  .terminal-panel {
-    min-height: 380px;
-  }
-
-  .terminal-output {
-    min-height: 235px;
-    max-height: 315px;
-  }
-
-  .visualizer {
-    min-height: 460px;
-  }
-}
-
-/* =========================================================
-   BOTONES DE CONTINUACIÓN ENTRE CASOS
+   BOTONES DE CONTINUACIÓN
    ========================================================= */
 
 .case-action-btn,
@@ -950,8 +857,9 @@ h1 {
   justify-content: center;
   gap: 10px;
 
+  width: fit-content;
   margin-top: 18px;
-  padding: 12px 20px;
+  padding: 13px 22px;
 
   border: 0;
   border-radius: 14px;
@@ -964,6 +872,7 @@ h1 {
   line-height: 1;
 
   cursor: pointer;
+  appearance: none;
   box-shadow: 0 14px 32px rgba(63, 140, 255, 0.28);
   transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
 }
@@ -982,8 +891,12 @@ h1 {
   transform: translateY(0);
 }
 
+.temporary-case-two-container {
+  margin-top: 18px;
+}
+
 /* =========================================================
-   MODAL DE CONFIRMACIÓN DEL CASO 2
+   MODAL DE CONFIRMACIÓN
    ========================================================= */
 
 #caseTwoConfirmModal .confirm-modal {
@@ -1003,10 +916,8 @@ h1 {
 .confirm-warning {
   margin-top: 16px;
   padding: 14px 16px;
-
   border-radius: 14px;
   border: 1px solid rgba(255, 176, 32, 0.36);
-
   background: rgba(255, 176, 32, 0.1);
   color: #ffe1a3;
 }
@@ -1024,7 +935,6 @@ h1 {
   margin-top: 24px;
 }
 
-/* El botón cancelar del modal */
 .confirm-modal-actions .ghost-btn,
 [data-close-case-modal] {
   display: inline-flex;
@@ -1044,32 +954,14 @@ h1 {
   cursor: pointer;
 }
 
-/* Evita que los botones del modal salgan como botón HTML blanco */
 #caseTwoConfirmModal button {
   font-family: inherit;
   appearance: none;
 }
 
-@media (max-width: 620px) {
-  .confirm-modal-actions {
-    flex-direction: column;
-  }
-
-  .confirm-modal-actions button,
-  #continueCaseTwoBtn {
-    width: 100%;
-  }
-}
-
-.temporary-case-two-container {
-  margin-top: 18px;
-}
-
-.commit.conflict {
-  background: var(--orange);
-  box-shadow: 0 0 18px rgba(255, 176, 32, 0.85);
-  animation: pop 0.5s ease both;
-}
+/* =========================================================
+   EDITOR DE CONFLICTOS
+   ========================================================= */
 
 .conflict-vscode {
   margin-top: 18px;
@@ -1133,12 +1025,146 @@ h1 {
   background: rgba(16, 28, 47, 0.92);
 }
 
-@media (max-width: 720px) {
-  .conflict-actions {
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1180px) {
+  .app-shell {
+    width: min(100% - 24px, 1000px);
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "story"
+      "terminal"
+      "visual";
+  }
+
+  .story-panel,
+  .terminal-panel,
+  .visual-panel {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .story-panel,
+  .terminal-panel {
+    min-height: auto;
+  }
+
+  .panel-header-actions {
+    align-items: flex-start;
     flex-direction: column;
   }
 
-  .conflict-actions button {
+  .help-trigger {
+    width: fit-content;
+    max-width: 100%;
+    justify-content: center;
+  }
+
+  .terminal-output {
+    min-height: 260px;
+    max-height: 360px;
+  }
+
+  .visualizer {
+    min-height: 560px;
+  }
+
+  .repo-card.remote,
+  .repo-card.local {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    width: 100%;
+    margin-bottom: 14px;
+  }
+
+  .flow-line {
+    display: none;
+  }
+
+  .branch-board {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    margin-top: 16px;
+  }
+
+  .branch-row {
+    grid-template-columns: minmax(0, 1fr) 24px 24px 24px minmax(58px, auto);
+  }
+
+  .branch-name {
+    max-width: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .visualizer {
+    min-height: 620px;
+  }
+
+  .branch-row {
+    grid-template-columns: 1fr 22px 22px 22px;
+    gap: 10px;
+  }
+
+  .head-chip {
+    grid-column: 1 / -1;
+    width: fit-content;
+    margin-top: 4px;
+  }
+
+  .branch-placeholder {
+    grid-column: 1 / -1;
+  }
+
+  .conflict-actions,
+  .confirm-modal-actions {
+    flex-direction: column;
+  }
+
+  .conflict-actions button,
+  .confirm-modal-actions button,
+  #continueCaseTwoBtn,
+  .case-action-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    width: min(100% - 18px, 100%);
+    padding-top: 18px;
+  }
+
+  .hero,
+  .panel {
+    padding: 18px;
+    border-radius: 18px;
+  }
+
+  .command-form {
+    flex-wrap: wrap;
+  }
+
+  .command-form input {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .command-form button {
+    width: 100%;
+  }
+
+  .help-trigger {
     width: 100%;
   }
 }
