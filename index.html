@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador Git | KonradTech Solution</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">KonradTech Solution · Laboratorio Git</p>
+        <h1>Simulador Git: flujo colaborativo de desarrollo</h1>
+        <p class="hero-copy">
+          Practica comandos Git en un entorno seguro: clona un repositorio, revisa ramas,
+          trabaja desde <code>develop</code>, crea ramas de tarea y observa cómo evoluciona el historial.
+        </p>
+      </div>
+      <div class="badge" id="progressBadge">Misión 0 · Inicio</div>
+    </header>
+
+    <main class="workspace">
+      <section class="panel story-panel" aria-labelledby="missionTitle">
+        <div class="panel-header panel-header-actions">
+          <div class="panel-title-group">
+            <span class="dot"></span>
+            <h2 id="missionTitle">Cargando misión...</h2>
+          </div>
+          <button id="helpBtn" class="help-trigger" type="button" aria-haspopup="dialog">
+            <span class="bulb-icon" aria-hidden="true"></span>
+            Ayuda del comando
+          </button>
+        </div>
+        <div id="missionContext" class="mission-context"></div>
+        <div class="feedback-card" id="feedbackCard">
+          <strong>Orientación:</strong>
+          <span id="feedbackText">Lee la misión y escribe el comando en la terminal.</span>
+        </div>
+      </section>
+
+
+      <section class="panel terminal-panel" aria-labelledby="terminalTitle">
+        <div class="panel-header terminal-header">
+          <div>
+            <span class="dot dot-orange"></span>
+            <h2 id="terminalTitle">Terminal Git simulada</h2>
+          </div>
+          <button id="resetBtn" class="ghost-btn" type="button">Reiniciar</button>
+        </div>
+        <div id="terminalOutput" class="terminal-output" aria-live="polite"></div>
+        <form id="commandForm" class="command-form">
+          <span class="prompt">$</span>
+          <input id="commandInput" type="text" autocomplete="off" spellcheck="false"
+            placeholder="Escribe aquí tu comando Git..." aria-label="Comando Git" />
+          <button type="submit">Ejecutar</button>
+        </form>
+      </section>
+
+      <section class="panel conflict-panel is-hidden" id="conflictPanel" aria-labelledby="conflictTitle">
+        <div class="panel-header">
+          <span class="dot dot-red"></span>
+          <h2 id="conflictTitle">Editor de conflicto estilo VS Code</h2>
+        </div>
+        <p>
+          Este módulo se activará en el segundo caso, cuando el estudiante deba resolver un conflicto de merge.
+        </p>
+      </section>
+
+      <section class="panel visual-panel" aria-labelledby="visualTitle">
+        <div class="panel-header">
+          <span class="dot dot-green"></span>
+          <h2 id="visualTitle">Visualización del repositorio</h2>
+        </div>
+        <div id="visualizer" class="visualizer"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop is-hidden" id="helpModal" role="dialog" aria-modal="true" aria-hidden="true"
+    aria-labelledby="helpModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="helpModalTitle">Ayuda del comando</h2>
+        <button id="helpCloseBtn" class="modal-close" type="button" aria-label="Cerrar ayuda">Cerrar</button>
+      </div>
+      <p class="task-label">Comando sugerido para avanzar</p>
+      <code id="helpSuggestedCommand" class="suggested-command"></code>
+      <div id="helpCommandExplanation" class="help-explanation"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+
+</html>
